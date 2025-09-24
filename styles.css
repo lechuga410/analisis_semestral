@@ -1,0 +1,402 @@
+/*---------------------------------------------------------------------------------------------------------------------------- */
+/* body */
+body {
+  
+  background-color: #000000;
+  
+}
+/*---------------------------------------------------------------------------------------------------------------------------- */
+.titulo {
+  width: 100%;
+  height: 350px;
+  position: relative;
+  overflow: hidden;  /* oculta los bordes de los fondos que se salen */
+  margin-bottom: 50px;
+  box-shadow: 0 100px 100px #797871;
+  box-shadow: 0 0 30px #7a7972, 0 0 50px #6b6b62, 0 0 70px #75746f;
+
+}
+/* Fondos animados */
+.fondo1, .fondo2, .fondo3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;            /* para repetir horizontalmente */
+  height: 100%;
+  background-repeat: repeat-x;
+  background-size: auto 100%;  /* mantiene proporción */
+}
+/* Cada fondo con su imagen y velocidad */
+.fondo1 {
+  background-image: url('imagenes/logo.png');
+  animation: moverFondo1 30s linear infinite;
+}
+.fondo2 {
+  background-image: url('imagenes/logo.png');
+  animation: moverFondo2 50s linear infinite; /* más lento para parallax */
+}
+.fondo3 {
+  background-image: url('imagenes/logo.png');
+  animation: moverFondo3 70s linear infinite; /* aún más lento */
+}
+/* Animaciones de cada fondo */
+@keyframes moverFondo1 {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* mitad de ancho, loop perfecto */
+}
+@keyframes moverFondo2 {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes moverFondo3 {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+/*---------------------------------------------------------------------------------------------------------------------------- */
+/* valores recogidos para el resumen */
+.valores-recolectados {
+  display: flex;          /* pone los elementos en fila */
+  gap: 20px;              /* espacio entre columnas */
+  margin: 30px;
+  color: rgb(255, 255, 255);
+  justify-content: center; /* centra los elementos horizontalmente */
+  text-align: center;  /* centra el texto dentro de cada div */
+  flex-wrap: wrap;       /* permite que bajen a otra fila si no caben */
+}
+/* Cambiar cursor al pasar sobre el select */
+.valores-recolectados select {
+  cursor: pointer;
+  text-align: center;
+}
+#capital{
+  text-align: center;
+}
+
+.valores-recolectados input,
+.valores-recolectados select {
+  background-color: #222;  /* fondo oscuro */
+  color: #fff;             /* texto blanco */
+  padding: 5px 10px;       /* un poco de espacio interno */
+  border: 1px solid #555;  /* borde visible */
+  border-radius: 5px;      /* opcional: bordes redondeados */
+}
+
+.valores-recolectados > div {
+  display: flex;
+  flex-direction: column; /* label arriba del input */
+}
+.valores-recolectados > div {
+  display: flex;
+  flex-direction: column; /* label arriba del input */
+  flex: 1;                 /* hace que cada columna ocupe el mismo ancho proporcional */
+  min-width: 150px;        /* opcional: evita que se haga demasiado pequeña en pantallas chicas */
+}
+
+
+/*---------------------------------------------------------------------------------------------------------------------------- */
+/* cartar container */
+/* Contenedor de cards */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap; /* permite que bajen a otra fila si no caben */
+  gap: 20px;
+  justify-content: center; /* centra las cards horizontalmente */
+  
+  
+}
+.card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+  flex: 1 1 280px; /* ancho base, flexible */
+  max-width: 300px; /* no crecer demasiado */
+  box-shadow: 0 0px 25px #88877a;
+  
+  
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card h2 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/*---------------------------------------------------------------------------------------------------------------------------- */
+/* graficos */
+.container-padre-2{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  
+}
+.max-w-md {
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+  box-sizing: border-box;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.container-padre-2 > div {
+  flex: 1 1 300px; /* base de 300px, crece hasta 1fr */
+  max-width: 450px; /* coincide con max-w-md */
+}
+
+.contenedor-gra2lineas {
+  margin-bottom: 20px;
+}
+.contenedor-gra2lineas > div {
+  width: 100%;            /* ocupa todo el ancho de la pantalla */
+  max-width: none;        /* sin límite de ancho */
+  padding: 20px;          /* opcional, si quieres espacio interno */
+  box-sizing: border-box; /* importante para que padding no rompa el ancho */
+}
+.contenedor-gra1lineas {
+  flex: 1 1 600px; /* ancho base, flexible */
+  max-width: 700px; /* no crecer demasiado */
+  padding: 20px;
+}
+/*---------------------------------------------------------------------------------------------------------------------------- */
+/* calculo del resumen */
+.contenedor-datos {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px;
+  margin: 10px;
+}
+.datos-basicos{
+  text-align: left;
+}
+.cards-tasas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  flex: 1; /* ocupa el resto del espacio horizontal */
+}
+.cards-tasas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  flex: 1; /* ocupa todo el espacio disponible */
+  justify-content: flex-end; /* alinea a la derecha */
+}
+
+.cards-tasas .card-d {
+  flex: 1 1 200px; /* crece y se encoge, mínimo 200px */
+  max-width: 1fr; /* para que todas repartan el espacio */
+}
+.contenedor-datos {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap; /* permite que .drawdown se vaya abajo */
+  padding: 20px;
+  margin: 10px;
+}
+
+.datos-basicos {
+  display: flex;
+  flex-direction: column; /* columnas una debajo de otra */
+  gap: 10px;
+  flex: 0 0 220px; /* ancho fijo a la izquierda */
+}
+
+.cards-tasas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  flex: 1; /* ocupa todo el espacio horizontal restante */
+}
+
+.cards-tasas .card-d {
+  flex: 1 1 200px; /* mínimo 200px, crece si hay espacio */
+}
+
+.drawdown {
+  width: 100%; /* ocupa todo el ancho horizontal */
+  margin-top: 20px;
+  display: flex;
+  
+  justify-content: center; /* opcional, centra el contenido */
+}
+.drawdown {
+  width: 100%; /* ocupa todo el ancho */
+  margin-top: 20px;
+  display: flex;
+}
+
+.drawdown .card-d {
+  flex: 1; /* se estira para ocupar todo el espacio disponible */
+  max-width: none; /* quita el límite de ancho fijo */
+ font-size: 1.1rem;
+  font-weight: 500;
+  margin: 10px 0 0 0;
+  transition: color 0.3s;
+   columns: 2; /* número de columnas */
+  column-gap: 30px; /* espacio entre columnas */
+  column-rule: 1px solid #ccc; /* línea divisoria opcional */
+  
+}
+
+
+.card-d {
+  background: linear-gradient(145deg, #1a1a1a, #111); /* degradado sutil */
+  color: #fff;
+  border-radius: 16px; /* bordes más redondeados */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4); /* sombra más profunda */
+  padding: 25px;
+  width: 220px; /* un poco más ancho */
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+/* efecto hover tipo “levantar carta” */
+.card-d:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  background: linear-gradient(145deg, #222, #111); /* cambia sutilmente el degradado */
+}
+
+/* opcional: animación de texto */
+.card-d p {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 10px 0 0 0;
+  transition: color 0.3s;
+
+}
+
+.card-d:hover p {
+  color: #00ffcc; /* cambia el color del texto al pasar el mouse */
+}
+
+
+
+
+
+
+
+
+/*---------------------------------------------------------------------------------------------------------------------------- */
+/* label-inputs */
+/* Chrome, Edge, Safari */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.inputs {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  
+}
+
+.inputs label {
+  margin-top: 8px;
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+.input-dato {
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-dato:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+  outline: none;
+}
+/*---------------------------------------------------------------------------------------------------------------------------- */
+/* label-inputs */
+.contenedor-datos{
+  background-color: #222;
+}
+/*-------------------------------------------------Resumumen---------------------------------------------------------------------------------------*/
+/* export controls */
+.export-controls {
+  background-color: aliceblue;
+}
+.export-controls { margin: 12px 0; display:flex; gap:8px; }
+.export-controls button { padding:8px 12px; border-radius:6px; cursor:pointer; }
+
+/* modal */
+.resumen-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.45);
+  z-index: 9999;
+}
+.resumen-modal[aria-hidden="false"] { display:flex; }
+
+.resumen-card {
+  width: min(1000px, 95%);
+  max-height: 90vh;
+  overflow: auto;
+  background: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* header */
+.resumen-header { display:flex; justify-content:space-between; align-items:center; }
+
+/* export area layout */
+.resumen-export-area {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+}
+
+/* tarjeta resumen simple */
+.res-card {
+  background:#f7f7f7;
+  padding:10px;
+  border-radius:8px;
+
+}
+.res-card h4 { margin:0 0 6px 0; font-size:14px; }
+.res-card p { margin:0; font-weight:700; font-size:16px; }
+
+/* imagenes de chart dentro del export area */
+.res-chart {
+  background:#fff; padding:8px; border-radius:8px; display:flex;
+  align-items:center; justify-content:center; ;
+}
+.res-chart img { max-width:100%; height:auto; display:block; border-radius:6px; }
+.resumen-export-area {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+  padding: 10px;
+}
+
+
+.res-chart { background:#fff; padding:8px; border-radius:10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+
+.res-chart {
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #eee;
+  background: #fff;
+}

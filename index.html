@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>análisis semestral</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body >
+<!-- ---------------------------------------------------------------------------------------------------------------------------- -->
+<!-- imagen -->
+<div class="titulo">
+  <div class="fondo1"></div>
+  <div class="fondo2"></div>
+  <div class="fondo3"></div>
+</div>
+<!-- ---------------------------------------------------------------------------------------------------------------------------- -->
+<!-- datos recolectadsos para los calculos del resumen -->
+<div class="valores-recolectados">
+
+  <div>
+    <label for="anio">Año</label>
+    <select name="año" id="año">
+      <option value="2025">2025</option>
+      <option value="2026">2026</option>
+      <option value="2027">2027</option>
+      <option value="2028">2028</option>
+      <option value="2029">2029</option>
+      <option value="2030">2030</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="semestre">Semestre</label>
+    <select name="semestre" id="semestre">
+      <option value="S1">Semestre 1</option>
+      <option value="S2">Semestre 2</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="capital">Capital inicial</label>
+    <input type="number" id="capital" name="capital" min="1" >
+  </div>
+</div>
+
+<!-- ---------------------------------------------------------------------------------------------------------------------------- -->
+<!-- cartas container -->
+<div  class="cards-container">
+  <!-- Card de un mes -->
+  <div class="card">
+    <h2>📅 Mes 1</h2>
+    <div class="inputs">
+      <label >Operaciones realizadas</label>
+      <input type="number" class="input-dato realizadas">
+
+      <label >Operaciones ganadoras</label>
+      <input type="number" class="input-dato ganadoras">
+
+      <label >Operaciones perdedoras</label>
+      <input type="number" class="input-dato perdedoras">
+
+      <label >Operaciones en breakeven</label>
+      <input type="number" class="input-dato breakeven">
+
+      <label >Neto ganancias</label>
+      <input type="number" class="input-dato neto-gan">
+
+      <label >Neto perdidas</label>
+      <input type="number" class="input-dato neto-perd">
+    </div>
+  </div>
+
+  <!-- Duplica esta card para los meses 2 a 6 -->
+  <div  class="card">
+    <h2 >📅 Mes 2</h2>
+    <div class="inputs">
+      <label >Operaciones realizadas</label>
+      <input type="number" class="input-dato realizadas">
+
+      <label >Operaciones ganadoras</label>
+      <input type="number" class="input-dato ganadoras">
+
+      <label >Operaciones perdedoras</label>
+      <input type="number" class="input-dato perdedoras">
+
+      <label >Operaciones en breakeven</label>
+      <input type="number" class="input-dato breakeven">
+
+      <label >Neto ganancias</label>
+      <input type="number" class="input-dato neto-gan">
+
+      <label >Neto perdidas</label>
+      <input type="number" class="input-dato neto-perd">
+    </div>
+  </div>
+
+  <!-- Mes 3 -->
+  <div  class="card">
+    <h2 >📅 Mes 3</h2>
+    <div class="inputs">
+      <label >Operaciones realizadas</label>
+      <input type="number" class="input-dato realizadas">
+
+      <label>Operaciones ganadoras</label>
+      <input type="number" class="input-dato ganadoras">
+
+      <label >Operaciones perdedoras</label>
+      <input type="number" class="input-dato perdedoras">
+
+      <label >Operaciones en breakeven</label>
+      <input type="number" class="input-dato breakeven">
+
+      <label >Neto ganancias</label>
+      <input type="number" class="input-dato neto-gan">
+
+      <label >Neto perdidas</label>
+      <input type="number" class="input-dato neto-perd">
+    </div>
+  </div>
+
+  <!-- Mes 4 -->
+  <div  class="card">
+    <h2 >📅 Mes 4</h2>
+    <div class="inputs">
+      <label>Operaciones realizadas</label>
+      <input type="number" class="input-dato realizadas">
+
+      <label >Operaciones ganadoras</label>
+      <input type="number" class="input-dato ganadoras">
+
+      <label >Operaciones perdedoras</label>
+      <input type="number" class="input-dato perdedoras">
+
+      <label >Operaciones en breakeven</label>
+      <input type="number" class="input-dato breakeven">
+
+      <label >Neto ganancias</label>
+      <input type="number" class="input-dato neto-gan">
+
+      <label >Neto perdidas</label>
+      <input type="number" class="input-dato neto-perd">
+    </div>
+  </div>
+
+  <!-- Mes 5 -->
+  <div  class="card">
+    <h2 >📅 Mes 5</h2>
+    <div class="inputs">
+      <label >Operaciones realizadas</label>
+      <input type="number" class="input-dato realizadas">
+
+      <label>Operaciones ganadoras</label>
+      <input type="number" class="input-dato ganadoras">
+
+      <label >Operaciones perdedoras</label>
+      <input type="number" class="input-dato perdedoras">
+
+      <label>Operaciones en breakeven</label>
+      <input type="number" class="input-dato breakeven">
+
+      <label >Neto ganancias</label>
+      <input type="number" class="input-dato neto-gan">
+
+      <label>Neto perdidas</label>
+      <input type="number" class="input-dato neto-perd">
+    </div>
+  </div>
+
+  <!-- Mes 6 -->
+  <div  class="card">
+    <h2 >📅 Mes 6</h2>
+    <div class="inputs">
+      <label>Operaciones realizadas</label>
+      <input type="number" class="input-dato realizadas">
+
+      <label>Operaciones ganadoras</label>
+      <input type="number" class="input-dato ganadoras">
+
+      <label >Operaciones perdedoras</label>
+      <input type="number" class="input-dato perdedoras">
+
+      <label >Operaciones en breakeven</label>
+      <input type="number" class="input-dato breakeven">
+
+      <label >Neto ganancias</label>
+      <input type="number" class="input-dato neto-gan">
+
+      <label >Neto perdidas</label>
+      <input type="number" class="input-dato neto-perd">
+    </div>
+  </div>
+  <!-- Fin de las cards de meses -->
+</div>
+
+<!-- ---------------------------------------------------------------------------------------------------------------------------- -->
+<!-- graficos -->
+<div class="charts-container flex flex-wrap justify-center gap-6 p-6">
+  <!--  gráfico de operaciones realizadas -->
+  <div class="bg-white shadow-lg rounded-2xl p-6" style="flex:2; min-width:300px;">
+    <div class="mb-4">
+      <h2 class="text-lg font-semibold">📊 Operaciones realizadas</h2>
+      <p class="text-gray-500 text-sm MesAñoGrafico">Enero - Junio 2024</p>
+    </div>
+    <canvas id="myChart" style="width:100%;" height="300"></canvas>
+  </div>
+
+  <!-- grafico de barras ganadas vs perdidas -->
+  <div class="bg-white shadow-lg rounded-2xl p-6" style="flex:1; min-width:250px;">
+    <div class="mb-4">
+      <h2 class="text-lg font-semibold">✔️❌ operaciones ganadas-perdidas</h2>
+      <p class="text-gray-500 text-sm MesAñoGrafico">Enero - Junio 2024</p>
+    </div>
+    <canvas id="myChartStacked" style="width:100%;" height="300"></canvas>
+  </div>
+</div>
+
+<div class="container-padre-2">
+  <!-- Gráfico de Breakeven -->
+  <div class="max-w-md bg-white shadow-lg rounded-2xl p-6" >
+    <div class="mb-4">
+      <h2 class="text-lg font-semibold">➖ Operaciones en Breakeven</h2>
+      <p class="text-gray-500 text-sm MesAñoGrafico">Enero - Junio 2024</p>
+    </div>
+    <canvas id="breakevenChart"  height="300"></canvas>
+  </div>
+  <!-- Gráfico Neto Ganancias vs Neto Pérdidas -->
+  <div class="max-w-md bg-white shadow-lg rounded-2xl p-6">
+    <div class="mb-4">
+      <h2 class="text-lg font-semibold" >💰 Neto Ganancias vs Neto Pérdidas</h2>
+      <p class="text-gray-500 text-sm MesAñoGrafico">Enero - Junio 2024</p>
+    </div>
+    <canvas id="netoPieChart"  height="300"></canvas>
+  </div>
+  <!-- Gráfico Evolución de la capital mes a mes -->
+  <div class="max-w-md bg-white shadow-lg rounded-2xl p-6">
+    <div class="mb-4">
+      <h2 class="text-lg font-semibold">💵 Evolución del Capital</h2>
+      <p class="text-gray-500 text-sm MesAñoGrafico">Enero - Junio 2024</p>
+    </div>
+    <canvas id="capitalChart" height="300"></canvas>
+  </div>
+</div>
+
+<div class="contenedor-gra2lineas">
+  <!-- Gráfico de Línea: Neto Ganancias vs Neto Pérdidas -->
+  <div class="bg-white shadow-lg rounded-2xl p-6 w-full mt-6">
+    <div class="mb-4">
+      <h2 class="text-lg font-semibold">📈 Neto Ganancias vs Neto Pérdidas</h2>
+      <p class="text-gray-500 text-sm MesAñoGrafico" >Enero - Junio 2024</p>
+    </div>
+      <canvas id="netoChart" width="1200" height="300"></canvas>
+  </div>
+</div>
+
+<div clas="contenedor-gra1lineas">
+  <!-- Gráfico de Línea: Evolución del Neto -->
+  <div class="bg-white shadow-lg rounded-2xl p-6 w-full">
+    <div class="mb-4">
+      <h2 class="text-lg font-semibold">📈 Evolución Neto mensual</h2>
+      <p class="text-gray-500 text-sm MesAñoGrafico">Enero - Junio 2024</p>
+    </div>
+    <canvas id="netoLineChart" width="1200" height="300"></canvas>
+  </div>
+</div>
+<!-- ---------------------------------------------------------------------------------------------------------------------------- -->
+<!-- calculo del resumen -->
+
+<div class="contenedor-datos">
+   <!--lo quiero en columnas una debajo de la otra pegada a la izquierda dejando un espacio a la derecha q se utilizara por el div de abajo-->
+  <div class="datos-basicos">
+     <div class="card-d" id="total-realizadas"></div>
+     <div class="card-d" id="total-ganadoras"></div>
+     <div class="card-d" id="total-perdedoras"></div>
+     <div class="card-d" id="total-breakeven"></div>
+     <div class="card-d" id="total-neto-ganadoras"></div>
+     <div class="card-d" id="total-neto-perdedoras"></div> 
+     <div class="card-d" id="total-neto"></div> 
+
+  </div>
+   <!--lo quiero ocupando todo el pacio q deje la columan anterior-->
+  <div class="cards-tasas">
+    <div class="card-d" id="resultado-tasa"></div>
+    <div class="card-d" id="tasa-fracaso"></div>
+    <div class="card-d" id="tasa-breakeven"></div>
+    <div class="card-d" id="avg-win"></div>
+    <div class="card-d" id="avg-loss"></div>
+    <div class="card-d" id="ratio"></div>
+    <div class="card-d" id="expectancy"></div>
+    <div class="card-d" id="crecimiento-porcentaje"></div>
+  </div>
+  <!--lo quiero abajo de forma horizontal-->
+  <div class="drawdown">
+    <div class="card-d" id="drawdown"></div>
+  </div>
+
+</div>
+
+
+<!-- botones para ver / descargar resumen -->
+<div class="export-controls">
+  <button id="btnOpenResumen">Ver Resumen</button>
+  <button id="btnDownloadResumen">Descargar PNG</button>
+</div>
+
+<!-- Modal / Panel de resumen (inicialmente oculto) -->
+<div id="resumenModal" class="resumen-modal" aria-hidden="true">
+  <div class="resumen-card">
+    <header class="resumen-header">
+      <h3>Resumen trading</h3>
+      <button id="closeResumen">✕</button>
+    </header>
+    <div id="resumenExportArea" class="resumen-export-area">
+      <!-- Aquí el script insertará las cartas y las imágenes de los charts -->
+    </div>
+    <footer style="text-align:right; margin-top:8px;">
+      <button id="btnDownloadResumenInside">Descargar PNG</button>
+    </footer>
+  </div>
+</div>
+
+<!-- html2canvas CDN (poner antes de tu script final) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+<script src="java.js"></script>
+</body>
+</html>
